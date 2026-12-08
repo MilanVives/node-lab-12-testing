@@ -42,7 +42,8 @@ export function createApp(todoService = new TodoService()) {
       const todo = todoService.update(id, req.body);
       res.json(todo);
     } catch (error) {
-      res.status(404).json({ error: error.message });
+      const status = error.message === 'Todo not found' ? 404 : 400;
+      res.status(status).json({ error: error.message });
     }
   });
 
